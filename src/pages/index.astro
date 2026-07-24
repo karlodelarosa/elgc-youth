@@ -16,12 +16,12 @@ const ogImageURL = new URL("/RESOUND_OG.png", Astro.site);
 
 // Placeholder gallery — swap for real photos dropped in public/resound/.
 const vibe = [
-  { src: "https://picsum.photos/seed/resound-a/900/1200", label: "Worship" },
-  { src: "https://picsum.photos/seed/resound-b/900/1200", label: "The Word" },
-  { src: "https://picsum.photos/seed/resound-c/900/1200", label: "Barkada" },
-  { src: "https://picsum.photos/seed/resound-d/900/1200", label: "Games" },
-  { src: "https://picsum.photos/seed/resound-e/900/1200", label: "Food" },
-  { src: "https://picsum.photos/seed/resound-f/900/1200", label: "Family" },
+  { src: "gallery/worship.jpg", label: "Worship" },
+  { src: "gallery/8.jpg", label: "Barkada" },
+  { src: "gallery/outdoor.jpg", label: "Outdoors" },
+  { src: "gallery/ptrmartin.png", label: "The Word" },
+  { src: "gallery/11.jpg", label: "Games" },
+  { src: "gallery/night.jpg", label: "Social" },
 ];
 
 const events = [
@@ -250,19 +250,19 @@ let gSeed = 0;
       <section class="rs-manifesto" id="manifesto">
         <p class="rs-manifesto-line">
           <span class="rs-mline">
-            <span class="rs-word">Worship</span> <span class="rs-word">Him.</span>
+            <span class="rs-word">Worship</span>.</span>
           </span>
           <span class="rs-mline">
-            <span class="rs-word">Grow</span> <span class="rs-word">FOR HIM.</span>
+            <span class="rs-word">Grow</span>.</span>
           </span>
           <span class="rs-mline">
-            <span class="rs-word">Belong</span> <span class="rs-word">here.</span>
+            <span class="rs-word">Belong</span>.</span>
           </span>
         </p>
       </section>
 
       <!-- ========================== THE VIBE ======================= -->
-      <!-- <section class="rs-vibe" id="vibe">
+      <section class="rs-vibe" id="vibe">
         <div class="rs-vibe-track" id="rs-vibe-track">
           <div class="rs-vibe-intro">
             <p class="rs-eyebrow rs-eyebrow--cyan">01 — The Vibe</p>
@@ -270,7 +270,7 @@ let gSeed = 0;
               <span>This is</span><span>what it</span><span>feels like.</span>
             </h2>
             <p class="rs-vibe-copy">
-              A room full of teens singing like they mean it — because they do.
+              A room full of youth singing like they mean it — because they do.
               Real talk, real friends, and the kind of Sunday you actually look
               forward to.
             </p>
@@ -296,7 +296,7 @@ let gSeed = 0;
             ))
           }
         </div>
-      </section> -->
+      </section>
 
       <!-- ========================= VIDEO FEATURE =================== -->
       <section class="rs-feature" id="feature">
@@ -350,12 +350,15 @@ let gSeed = 0;
       <!-- ========================== MARQUEE ======================== -->
       <section class="rs-marquee" aria-hidden="true">
         <div class="rs-marquee-row" id="rs-marquee">
-          <span>Worship Him —</span><span>Grow For Him —</span
+          <span>Worship Him —</span><span>Grow in Him —</span
           ><span>Belong here —</span><span>Worship Him —</span
-          ><span>Grow For Him —</span><span>Belong here —</span>
-          <span>Worship Him —</span><span>Grow For Him —</span
+          ><span>Grow in Him —</span><span>Belong here —</span>
+          <span>Worship Him —</span><span>Grow in Him —</span
           ><span>Belong here —</span><span>Worship Him —</span
-          ><span>Grow For Him —</span><span>Belong here —</span>
+          ><span>Grow in Him —</span><span>Belong here —</span>
+          <span>Worship Him —</span><span>Grow in Him —</span
+          ><span>Belong here —</span><span>Worship Him —</span
+          ><span>Grow in Him —</span><span>Belong here —</span>
         </div>
       </section>
 
@@ -424,9 +427,12 @@ let gSeed = 0;
       <p class="rs-foot-line">
         The youth fellowship of Emmanuel's Living Gospel Church · Caloocan
       </p>
-      <a class="rs-out rs-out--foot" href="https://elgchurch.com" data-cursor>
-        ELGC Church <span aria-hidden="true">→</span>
-      </a>
+      <p class="rs-out rs-out--foot">
+        <span>Site by</span>
+        <a style="text-decoration: underline;" href="https://elgchurch.com" data-cursor>
+          KARLO DELA ROSA
+        </a>
+      </p>
     </footer>
 
     <script>
@@ -1535,6 +1541,12 @@ let gSeed = 0;
       }
       .rs-out--foot {
         color: var(--rs-ink);
+      }
+      .rs-out--foot span {
+        opacity: 0.6;
+      }
+      .rs-out--foot > a {
+        color: var(--rs-ink)
       }
 
       /* =========================== RESPONSIVE ==================== */
