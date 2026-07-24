@@ -1,0 +1,1550 @@
+---
+// Resound — the youth fellowship of ELGC (Sundays 3:00 PM, ages 13–20).
+//
+// DELIBERATELY standalone: no BaseLayout, no shared ELGC gold theme. Resound
+// has its own dark-neon brand built around its rainbow brushstroke logo
+// (cyan → green → yellow → orange), its own chrome, fonts, and Lenis + GSAP
+// scrub storytelling. Motion is inspired by premium agency sites (icreon.com):
+// brush-reveal hero, custom cursor glow, line-mask heading reveals, a
+// scroll-reactive marquee, and a magnetic CTA. Keep global.css untouched.
+// This is the standalone youth site, deployed to youth.elgchurch.com.
+
+const canonical = "https://youth.elgchurch.com/";
+const description =
+  "Resound is the youth fellowship of Emmanuel's Living Gospel Church (ELGC) in Caloocan — for ages 13–20, every Sunday at 3:00 PM. Worship loud. Grow real. Belong.";
+
+// Placeholder gallery — swap for real photos dropped in public/resound/.
+const vibe = [
+  { src: "https://picsum.photos/seed/resound-a/900/1200", label: "Worship" },
+  { src: "https://picsum.photos/seed/resound-b/900/1200", label: "The Word" },
+  { src: "https://picsum.photos/seed/resound-c/900/1200", label: "Barkada" },
+  { src: "https://picsum.photos/seed/resound-d/900/1200", label: "Games" },
+  { src: "https://picsum.photos/seed/resound-e/900/1200", label: "Food" },
+  { src: "https://picsum.photos/seed/resound-f/900/1200", label: "Family" },
+];
+
+const events = [
+  {
+    date: "Every Sunday",
+    time: "3:00 PM",
+    title: "Resound Gathering",
+    note: "Worship, the Word, games, and food. Come as you are — bring a friend.",
+  },
+  {
+    date: "September 13",
+    time: "3:00 PM",
+    title: "Anniversary!",
+    note: "Extended worship and prayer. Loud room, open hearts, late snacks.",
+  },
+  {
+    date: "2027",
+    time: "TBA",
+    title: "Youth Camp",
+    note: "Two days away with the whole barkada. Details dropping soon.",
+  },
+];
+
+// Full-bleed masonry gallery — grouped into columns so each column can
+// drift at its own scroll speed (parallax). Varying heights give the
+// masonry stagger. All picsum placeholders; swap for real photos later.
+// `p` = parallax range in px (sign sets drift direction).
+const galleryCols = [
+  {
+    "p": -70,
+    "imgs": [
+      {
+        "filename": "1.jpg",
+        "height": 820,
+        "alt": "Resound youth worship event on stage"
+      },
+      {
+        "filename": "2.jpg",
+        "height": 1080,
+        "alt": "Crowd of youth cheering and raising hands"
+      },
+      {
+        "filename": "3.jpg",
+        "height": 700,
+        "alt": "Guest speaker sharing a message"
+      }
+    ]
+  },
+  {
+    "p": 55,
+    "imgs": [
+      {
+        "filename": "4.jpg",
+        "height": 1040,
+        "alt": "Youth group community gathering and smiling"
+      },
+      {
+        "filename": "5.jpg",
+        "height": 720,
+        "alt": "Live worship band performing"
+      },
+      {
+        "filename": "6.jpg",
+        "height": 900,
+        "alt": "Close-up of acoustic guitar player during worship"
+      }
+    ]
+  },
+  {
+    "p": -60,
+    "imgs": [
+      {
+        "filename": "8.jpg",
+        "height": 720,
+        "alt": "Audience engaged in evening worship"
+      },
+      {
+        "filename": "9.jpg",
+        "height": 980,
+        "alt": "Stage lighting and atmosphere at Resound"
+      },
+      {
+        "filename": "10.jpg",
+        "height": 820,
+        "alt": "Youth leaders praying with students"
+      },
+      {
+        "filename": "11.jpg",
+        "height": 700,
+        "alt": "Group photo of attendees outside the venue"
+      }
+    ]
+  },
+  {
+    "p": 90,
+    "imgs": [
+      {
+        "filename": "12.jpg",
+        "height": 960,
+        "alt": "Passionate worship leader singing into microphone"
+      },
+      {
+        "filename": "13.jpg",
+        "height": 720,
+        "alt": "Welcoming team greeting newcomers at the doors"
+      },
+      {
+        "filename": "7.jpg",
+        "height": 640,
+        "alt": "Friends laughing together before the event"
+      },
+      {
+        "filename": "14.jpg",
+        "height": 640,
+        "alt": "Friends laughing together before the event"
+      }
+    ]
+  }
+];
+
+let gSeed = 0;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resound — Youth Fellowship at ELGC (Sundays 3PM) · Caloocan</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#050506" />
+
+    <!-- Social cards -->
+    <meta property="og:site_name" content="Resound · ELGC Youth" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Resound — Youth Fellowship at ELGC" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <!-- TODO: replace with a purpose-made 1200×630 share card. -->
+    <meta property="og:image" content="https://youth.elgchurch.com/gallery/1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- custom gradient cursor glow (pointer-fine devices only) -->
+    <div class="rs-cursor" aria-hidden="true"><span></span></div>
+
+    <!-- neon field behind everything -->
+    <div class="rs-field" aria-hidden="true">
+      <span class="rs-blob rs-blob--cyan"></span>
+      <span class="rs-blob rs-blob--orange"></span>
+      <span class="rs-blob rs-blob--amber"></span>
+      <div class="rs-grain"></div>
+      <div class="rs-vignette"></div>
+    </div>
+
+    <!-- thin gradient scroll-progress bar -->
+    <div class="rs-progress" aria-hidden="true"><span id="rs-progress-fill"></span></div>
+
+    <!-- ============================ CHROME =========================== -->
+    <header class="rs-chrome">
+      <a class="rs-mark" href="#top" aria-label="Resound — top" data-cursor>
+        <img
+            class="rs-logo-nav-img"
+            src="/RESOUND.png"
+            alt="Resound — Youth Fellowship"
+            width="100"
+            height="80"
+            fetchpriority="high"
+          />
+      </a>
+      <a class="rs-out" href="https://elgchurch.com" data-cursor>
+        ELGC Church <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- ============================ HERO ========================== -->
+      <section class="rs-hero" id="hero">
+        <div class="rs-hero-inner">
+          <p class="rs-kicker" data-hero>ELGC · Caloocan</p>
+
+          <!-- Real Resound brushstroke logo (white "Youth Fellowship" for
+               dark bg). Swap public/RESOUND.png to update the mark. -->
+          <img
+            class="rs-logo-img"
+            src="/RESOUND.png"
+            alt="Resound — Youth Fellowship"
+            width="2000"
+            height="1414"
+            fetchpriority="high"
+          />
+
+          <p class="rs-tagline" data-hero>
+            A generation making His praise <em>resound.</em>
+          </p>
+
+          <div class="rs-hook" data-hero>
+            <span class="rs-hook-day">Sundays</span>
+            <span class="rs-hook-dot" aria-hidden="true">●</span>
+            <span class="rs-hook-time">3:00 PM</span>
+          </div>
+
+          <a style="margin-top: 30px" class="rs-cta" href="#join" data-hero data-magnetic data-cursor>
+            <span>Come This Sunday</span>
+          </a>
+        </div>
+
+        <div class="rs-scrollcue" aria-hidden="true" data-hero>
+          <span>scroll</span>
+          <span class="rs-scrollcue-line"></span>
+        </div>
+      </section>
+
+      <!-- ========================= MANIFESTO ======================= -->
+      <section class="rs-manifesto" id="manifesto">
+        <p class="rs-manifesto-line">
+          <span class="rs-mline">
+            <span class="rs-word">Worship</span> <span class="rs-word">Him.</span>
+          </span>
+          <span class="rs-mline">
+            <span class="rs-word">Grow</span> <span class="rs-word">FOR HIM.</span>
+          </span>
+          <span class="rs-mline">
+            <span class="rs-word">Belong</span> <span class="rs-word">here.</span>
+          </span>
+        </p>
+      </section>
+
+      <!-- ========================== THE VIBE ======================= -->
+      <!-- <section class="rs-vibe" id="vibe">
+        <div class="rs-vibe-track" id="rs-vibe-track">
+          <div class="rs-vibe-intro">
+            <p class="rs-eyebrow rs-eyebrow--cyan">01 — The Vibe</p>
+            <h2 class="rs-h2 rs-reveal-lines">
+              <span>This is</span><span>what it</span><span>feels like.</span>
+            </h2>
+            <p class="rs-vibe-copy">
+              A room full of teens singing like they mean it — because they do.
+              Real talk, real friends, and the kind of Sunday you actually look
+              forward to.
+            </p>
+          </div>
+
+          {
+            vibe.map((v, i) => (
+              <figure class="rs-vibe-item" data-cursor>
+                <div class="rs-vibe-media">
+                  <img
+                    src={v.src}
+                    alt={v.label}
+                    loading="lazy"
+                    width="900"
+                    height="1200"
+                  />
+                </div>
+                <figcaption>
+                  <span class="rs-vibe-num">0{i + 1}</span>
+                  {v.label}
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </section> -->
+
+      <!-- ========================= VIDEO FEATURE =================== -->
+      <section class="rs-feature" id="feature">
+        <div class="rs-feature-head">
+          <p class="rs-eyebrow rs-eyebrow--orange">02 — Watch</p>
+          <h2 class="rs-h2 rs-reveal-lines">
+            <span>See a night</span><span>in the life.</span>
+          </h2>
+        </div>
+
+        <!-- Placeholder. Swap for <video …> once feature.mp4 is dropped in. -->
+        <div class="rs-video" data-scale data-cursor>
+          <div class="rs-video-poster">
+            <button class="rs-play" type="button" aria-label="Video coming soon">
+              <span class="rs-play-tri" aria-hidden="true"></span>
+            </button>
+            <span class="rs-video-soon">Reel dropping soon</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================== GALLERY ======================== -->
+      <section class="rs-gallery" id="gallery">
+        <div class="rs-gallery-head">
+          <p class="rs-eyebrow rs-eyebrow--cyan">03 — The Gallery</p>
+          <h2 class="rs-h2 rs-reveal-lines">
+            <span>The whole</span><span>barkada.</span>
+          </h2>
+        </div>
+        <div class="rs-masonry">
+          {
+            galleryCols.map((col) => (
+              <div class="rs-mcol" data-parallax={col.p}>
+                {col.imgs.map((img) => (
+                  <figure class="rs-mcell" data-cursor>
+                    <img
+                      src={`/gallery/${img.filename}`}
+                      alt={img.alt}
+                      loading="lazy"
+                      width="600"
+                      height={img.height}
+                    />
+                  </figure>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- ========================== MARQUEE ======================== -->
+      <section class="rs-marquee" aria-hidden="true">
+        <div class="rs-marquee-row" id="rs-marquee">
+          <span>Worship Him —</span><span>Grow For Him —</span
+          ><span>Belong here —</span><span>Worship Him —</span
+          ><span>Grow For Him —</span><span>Belong here —</span>
+          <span>Worship Him —</span><span>Grow For Him —</span
+          ><span>Belong here —</span><span>Worship Him —</span
+          ><span>Grow For Him —</span><span>Belong here —</span>
+        </div>
+      </section>
+
+      <!-- =========================== EVENTS ======================== -->
+      <section class="rs-events" id="events">
+        <div class="rs-events-head">
+          <p class="rs-eyebrow rs-eyebrow--yellow">04 — What's On</p>
+          <h2 class="rs-h2 rs-reveal-lines">
+            <span>Mark your</span><span>calendar.</span>
+          </h2>
+        </div>
+        <ul class="rs-events-list">
+          {
+            events.map((e) => (
+              <li class="rs-event" data-reveal data-cursor>
+                <div class="rs-event-when">
+                  <span class="rs-event-date">{e.date}</span>
+                  <span class="rs-event-time">{e.time}</span>
+                </div>
+                <div class="rs-event-body">
+                  <h3>{e.title}</h3>
+                  <p>{e.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- ============================ JOIN ========================= -->
+      <section class="rs-join" id="join">
+        <div class="rs-join-card" data-reveal>
+          <p class="rs-eyebrow rs-eyebrow--cyan">Come as you are</p>
+          <p class="rs-join-time">3:00 PM</p>
+          <address class="rs-join-addr">
+            Emmanuel's Living Gospel Church<br />
+            1948 Saint Joseph Avenue, Caloocan, Metro Manila
+          </address>
+          <p class="rs-join-copy">
+            First time? Message us and we'll look out for you at the door.
+          </p>
+          <div class="rs-join-actions">
+            <a
+              class="rs-cta"
+              href="https://elgchurch.com/plan-your-visit"
+              data-magnetic
+              data-cursor
+            >
+              <span>Plan a Visit</span>
+            </a>
+            <a
+              class="rs-ghost"
+              href="mailto:elgcchurch@gmail.com?subject=Resound%20Youth%20Inquiry"
+              data-cursor
+            >
+              Message Us ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================ FOOTER ========================== -->
+    <footer class="rs-footer">
+      <p class="rs-foot-mark">Resound</p>
+      <p class="rs-foot-line">
+        The youth fellowship of Emmanuel's Living Gospel Church · Caloocan
+      </p>
+      <a class="rs-out rs-out--foot" href="https://elgchurch.com" data-cursor>
+        ELGC Church <span aria-hidden="true">→</span>
+      </a>
+    </footer>
+
+    <script>
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+      import Lenis from "lenis";
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+      if (reduce) {
+        gsap.set("[data-hero], [data-reveal], .rs-logo-img, .rs-reveal-lines span", {
+          opacity: 1,
+          y: 0,
+          clipPath: "none",
+        });
+      } else {
+        // ---- Lenis smooth scroll on GSAP's single clock ----
+        const lenis = new Lenis({ duration: 1.3, anchors: true, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        // ---- Hero: brush-reveal the logo (left→right), then the rest ----
+        gsap.set(".rs-logo-img", { clipPath: "inset(0 100% 0 0)" });
+        const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+        intro
+          .to(".rs-logo-img", {
+            clipPath: "inset(0 0% 0 0)",
+            duration: 1.5,
+            ease: "power4.inOut",
+          })
+          .from(".rs-logo-img", { filter: "blur(16px)", opacity: 0, duration: 1.2 }, 0)
+          .from(
+            "[data-hero]",
+            { y: 26, opacity: 0, duration: 0.9, stagger: 0.12 },
+            "-=0.9"
+          );
+        // gentle float once revealed
+        gsap.to(".rs-logo-img", {
+          y: -12,
+          duration: 3.2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 1.7,
+        });
+
+        // ---- Hero parallax on scroll (scrub, reversible) ----
+        gsap.to(".rs-hero-inner", {
+          yPercent: -16,
+          opacity: 0.1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".rs-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        // ---- Line-mask heading reveals (icreon-style): each line clips its
+        //      own overflow while an inner wrapper slides up from beneath. ----
+        gsap.utils.toArray(".rs-reveal-lines").forEach((h) => {
+          const lines = h.querySelectorAll(":scope > span");
+          lines.forEach((line) => {
+            const inner = document.createElement("span");
+            inner.className = "rs-line-inner";
+            while (line.firstChild) inner.appendChild(line.firstChild);
+            line.appendChild(inner);
+          });
+          gsap.from(h.querySelectorAll(".rs-line-inner"), {
+            yPercent: 115,
+            duration: 1,
+            ease: "power4.out",
+            stagger: 0.1,
+            scrollTrigger: { trigger: h, start: "top 88%", once: true },
+          });
+        });
+
+        // ---- Manifesto: words light up with the gradient as you pass ----
+        gsap.to(".rs-manifesto .rs-word", {
+          backgroundPositionX: "0%",
+          color: "transparent",
+          ease: "none",
+          stagger: 0.5,
+          scrollTrigger: {
+            trigger: ".rs-manifesto",
+            start: "top 75%",
+            end: "bottom 55%",
+            scrub: 0.6,
+          },
+        });
+
+        // ---- The Vibe: vertical scroll drives a horizontal reel (pinned) ----
+        const track = document.getElementById("rs-vibe-track");
+        if (track) {
+          const distance = () => track.scrollWidth - window.innerWidth;
+          gsap.to(track, {
+            x: () => -distance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rs-vibe",
+              start: "top top",
+              end: () => "+=" + distance(),
+              pin: true,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          });
+          gsap.utils.toArray(".rs-vibe-media img").forEach((img) => {
+            gsap.fromTo(
+              img,
+              { xPercent: -8 },
+              {
+                xPercent: 8,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: ".rs-vibe",
+                  start: "top top",
+                  end: () => "+=" + distance(),
+                  scrub: true,
+                },
+              }
+            );
+          });
+        }
+
+        // ---- Video feature scales up into view (scrub) ----
+        gsap.fromTo(
+          "[data-scale]",
+          { scale: 0.82, opacity: 0.5 },
+          {
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rs-feature",
+              start: "top 80%",
+              end: "center center",
+              scrub: 0.6,
+            },
+          }
+        );
+
+        // ---- Masonry gallery: each column drifts at its own speed ----
+        gsap.utils.toArray(".rs-mcol").forEach((col) => {
+          const s = parseFloat(col.dataset.parallax) || 0;
+          gsap.fromTo(
+            col,
+            { y: s },
+            {
+              y: -s,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".rs-gallery",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        });
+
+        // ---- Marquee: base drift + scroll-velocity skew/boost ----
+        const marquee = document.getElementById("rs-marquee");
+        if (marquee) {
+          const base = gsap.to(marquee, {
+            xPercent: -50,
+            repeat: -1,
+            duration: 18,
+            ease: "none",
+          });
+          let vel = 0;
+          lenis.on("scroll", (e) => {
+            vel = e.velocity || 0;
+            base.timeScale(1 + Math.min(Math.abs(vel) * 0.4, 6));
+            gsap.to(marquee, {
+              skewX: gsap.utils.clamp(-12, 12, vel * 0.6),
+              overwrite: "auto",
+              duration: 0.3,
+            });
+          });
+        }
+
+        // ---- Generic reveals (events, join) ----
+        gsap.utils.toArray("[data-reveal]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 48 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+            }
+          );
+        });
+
+        // ---- Custom cursor glow + magnetic buttons (fine pointers) ----
+        if (finePointer) {
+          const cursor = document.querySelector(".rs-cursor");
+          const xTo = gsap.quickTo(cursor, "x", { duration: 0.45, ease: "power3" });
+          const yTo = gsap.quickTo(cursor, "y", { duration: 0.45, ease: "power3" });
+          window.addEventListener("mousemove", (e) => {
+            xTo(e.clientX);
+            yTo(e.clientY);
+            cursor.classList.add("on");
+          });
+          document.querySelectorAll("[data-cursor]").forEach((el) => {
+            el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
+            el.addEventListener("mouseleave", () => cursor.classList.remove("grow"));
+          });
+
+          document.querySelectorAll("[data-magnetic]").forEach((el) => {
+            const mx = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" });
+            const my = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
+            el.addEventListener("mousemove", (e) => {
+              const r = el.getBoundingClientRect();
+              mx((e.clientX - (r.left + r.width / 2)) * 0.35);
+              my((e.clientY - (r.top + r.height / 2)) * 0.35);
+            });
+            el.addEventListener("mouseleave", () => {
+              mx(0);
+              my(0);
+            });
+          });
+        }
+      }
+
+      // ---- Scroll-progress bar (always on, cheap) ----
+      gsap.fromTo(
+        "#rs-progress-fill",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: reduce ? true : 0.4,
+          },
+        }
+      );
+
+      // Chrome condenses after leaving the hero
+      ScrollTrigger.create({
+        trigger: ".rs-hero",
+        start: "bottom top",
+        onToggle: (self) =>
+          document.querySelector(".rs-chrome")?.classList.toggle("solid", self.isActive),
+      });
+    </script>
+
+    <style is:global>
+      /* ============================ TOKENS ======================== */
+      :root {
+        --rs-bg: #050506;
+        --rs-ink: #f4f3f8;
+        --rs-muted: #8f8ea0;
+        --rs-cyan: #12d6c6;
+        --rs-green: #7ed957;
+        --rs-yellow: #ffde59;
+        --rs-orange: #ff914d;
+        --rs-grad: linear-gradient(
+          100deg,
+          var(--rs-cyan) 0%,
+          var(--rs-green) 34%,
+          var(--rs-yellow) 66%,
+          var(--rs-orange) 100%
+        );
+        --rs-display: "Anton", "Arial Narrow", sans-serif;
+        --rs-body: "Space Grotesk", system-ui, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--rs-bg);
+        color: var(--rs-ink);
+        font-family: var(--rs-body);
+        line-height: 1.6;
+        /* clip (not hidden) so body never becomes its own scroll container —
+           hidden here desyncs viewport scroll from layout and breaks GSAP pin. */
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--rs-orange);
+        color: #050506;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ========================= CUSTOM CURSOR ==================== */
+      .rs-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .rs-cursor.on {
+        opacity: 1;
+      }
+      .rs-cursor span {
+        display: block;
+        width: 20px;
+        height: 20px;
+        margin: -10px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(126, 217, 87, 0.9),
+          rgba(18, 214, 198, 0.5) 45%,
+          rgba(255, 145, 77, 0) 72%
+        );
+        mix-blend-mode: screen;
+        filter: blur(1px);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .rs-cursor.grow span {
+        transform: scale(3.4);
+        opacity: 0.55;
+      }
+      @media (pointer: coarse) {
+        .rs-cursor {
+          display: none;
+        }
+      }
+
+      /* ========================= NEON FIELD ======================= */
+      .rs-field {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .rs-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        mix-blend-mode: screen;
+      }
+      /* balanced cool↔warm so the palette reads full-rainbow, not green */
+      .rs-blob--cyan {
+        width: 44vw;
+        height: 44vw;
+        top: -10vw;
+        left: -8vw;
+        background: var(--rs-cyan);
+        opacity: 0.55;
+        animation: rs-drift 22s ease-in-out infinite alternate;
+      }
+      .rs-blob--orange {
+        width: 50vw;
+        height: 50vw;
+        bottom: -16vw;
+        right: -12vw;
+        background: var(--rs-orange);
+        opacity: 0.5;
+        animation: rs-drift 26s ease-in-out infinite alternate-reverse;
+      }
+      .rs-blob--amber {
+        width: 34vw;
+        height: 34vw;
+        top: 46vh;
+        left: 30vw;
+        background: var(--rs-yellow);
+        opacity: 0.22;
+        animation: rs-drift 30s ease-in-out infinite alternate;
+      }
+
+      @keyframes rs-drift {
+        from {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        to {
+          transform: translate3d(5vw, -4vw, 0) scale(1.14);
+        }
+      }
+
+      .rs-grain {
+        position: absolute;
+        inset: -50%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+        opacity: 0.055;
+        mix-blend-mode: overlay;
+      }
+
+      .rs-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          130% 100% at 50% 40%,
+          transparent 55%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rs-blob {
+          animation: none;
+        }
+      }
+
+      /* ========================= PROGRESS ========================= */
+      .rs-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+      }
+      #rs-progress-fill {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        background: var(--rs-grad);
+      }
+
+      /* ========================== CHROME ========================= */
+      .rs-chrome {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
+        transition: background 0.4s ease, backdrop-filter 0.4s ease,
+          padding 0.4s ease;
+      }
+      .rs-chrome.solid {
+        background: rgba(5, 5, 6, 0.72);
+        backdrop-filter: blur(14px);
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .rs-mark-text {
+        font-family: var(--rs-display);
+        font-size: 1.35rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .rs-out {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--rs-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        transition: color 0.3s ease, gap 0.3s ease;
+      }
+      .rs-out:hover {
+        color: var(--rs-ink);
+        gap: 0.8em;
+      }
+
+      /* =========================== HERO ========================== */
+      section {
+        position: relative;
+        z-index: 1;
+      }
+
+      .rs-hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 6rem 1.5rem 4rem;
+      }
+      .rs-hero-inner {
+        max-width: 62rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .rs-kicker {
+        font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+        margin-bottom: clamp(1rem, 3vw, 1.6rem);
+      }
+
+      .rs-logo-nav-img {
+        /* Place the transition on the base element so it animates both in and out */
+        transition: filter 0.3s ease;
+      }
+
+      .rs-logo-nav-img:hover {
+        /* drop-shadow contours to the actual shape of the logo */
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+      }
+
+      .rs-logo-img {
+        width: min(100vw, 50rem);
+        height: min-content;
+        display: block;
+        /* the PNG carries generous internal whitespace — pull neighbours in */
+        margin-block: clamp(-2.5rem, -3vw, -1rem);
+        /* filter: drop-shadow(0 0 60px rgba(18, 214, 198, 0.25))
+          drop-shadow(0 0 90px rgba(255, 145, 77, 0.18)); */
+      }
+
+      .rs-tagline {
+        margin-top: clamp(0.2rem, 1.4vw, 0.8rem);
+        font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+        color: var(--rs-ink);
+      }
+      .rs-tagline em {
+        font-style: italic;
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 600;
+      }
+
+      .rs-hook {
+        margin-top: 1.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+        font-family: var(--rs-display);
+        font-size: clamp(1.1rem, 3vw, 1.7rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.55rem 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+      }
+      .rs-hook-dot {
+        font-size: 0.5em;
+        color: var(--rs-orange);
+        animation: rs-pulse 1.8s ease-in-out infinite;
+      }
+      @keyframes rs-pulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .rs-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 3.3rem;
+        /* margin-top: clamp(1.6rem, 4vw, 2.4rem); */
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        padding: 0 2.2rem;
+        border-radius: 999px;
+        color: #050506;
+        background: var(--rs-grad);
+        background-size: 200% 100%;
+        transition: background-position 0.6s ease, box-shadow 0.3s ease;
+        box-shadow: 0 12px 40px rgba(18, 214, 198, 0.22);
+        will-change: transform;
+      }
+      .rs-cta:hover {
+        background-position: 100% 0;
+        box-shadow: 0 16px 54px rgba(255, 145, 77, 0.34);
+      }
+
+      .rs-scrollcue {
+        position: absolute;
+        bottom: clamp(1.2rem, 3vh, 2.2rem);
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+      }
+      .rs-scrollcue-line {
+        width: 1px;
+        height: 3rem;
+        background: linear-gradient(var(--rs-muted), transparent);
+        animation: rs-cue 2s ease-in-out infinite;
+        transform-origin: top;
+      }
+      @keyframes rs-cue {
+        0%,
+        100% {
+          transform: scaleY(0.4);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+      }
+
+      /* ========================= MANIFESTO ======================= */
+      .rs-manifesto {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* padding: 6rem clamp(1.5rem, 6vw, 6rem); */
+      }
+
+      /* 1. Mobile First: Aggressively scaled to fill small screens */
+      .rs-manifesto-line {
+        max-width: 60rem;
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        /* Bumped the viewport unit and minimum size to ensure edge-to-edge text */
+        font-size: clamp(6em, 16vw, 6rem); 
+        line-height: 0.98;
+        text-align: center;
+      }
+
+      /* 2. Desktop Override: Applies to screens 768px and wider */
+      @media screen and (min-width: 768px) {
+         .rs-manifesto {
+          padding: 6rem clamp(1.5rem, 6vw, 6rem);
+        }
+        
+        .rs-manifesto-line {
+          font-size: clamp(10rem, 9vw, 7rem);
+        }
+      }
+
+      /* each phrase on its own line */
+      .rs-mline {
+        display: block;
+      }
+      .rs-mline .rs-word:last-child {
+        margin-right: 0;
+      }
+      .rs-manifesto .rs-word {
+        display: inline-block;
+        margin-right: 0.28em;
+        color: rgba(255, 255, 255, 0.12);
+        background: var(--rs-grad);
+        background-size: 240% 100%;
+        background-position-x: 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* ==================== SHARED HEADINGS ====================== */
+      .rs-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        color: var(--rs-cyan);
+      }
+      .rs-eyebrow--cyan {
+        color: var(--rs-cyan);
+      }
+      .rs-eyebrow--orange {
+        color: var(--rs-orange);
+      }
+      .rs-eyebrow--yellow {
+        color: var(--rs-yellow);
+      }
+
+      .rs-h2 {
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        font-size: clamp(2.4rem, 6vw, 4.5rem);
+        line-height: 0.92;
+        letter-spacing: 0.005em;
+      }
+      /* line-mask reveal: each line clips its own overflow, inner slides up */
+      .rs-reveal-lines > span {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.06em; /* room for descenders inside the clip */
+      }
+      .rs-reveal-lines .rs-line-inner {
+        display: block;
+      }
+
+      /* ========================== THE VIBE ======================= */
+      .rs-vibe {
+        overflow: hidden;
+      }
+      .rs-vibe-track {
+        display: flex;
+        align-items: center;
+        gap: clamp(1.2rem, 3vw, 2.5rem);
+        height: 100svh;
+        padding: 0 clamp(1.5rem, 6vw, 6rem);
+        width: max-content;
+        will-change: transform;
+      }
+      .rs-vibe-intro {
+        flex: 0 0 auto;
+        width: min(80vw, 30rem);
+        padding-right: 2rem;
+      }
+      .rs-vibe-copy {
+        margin-top: 1.4rem;
+        color: var(--rs-muted);
+        font-size: 1.02rem;
+        max-width: 32ch;
+      }
+      .rs-vibe-item {
+        flex: 0 0 auto;
+        width: clamp(15rem, 34vw, 24rem);
+      }
+      .rs-vibe-media {
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        border-radius: 1.1rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      }
+      .rs-vibe-media img {
+        width: 118%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(1.08) contrast(1.05) brightness(0.9);
+      }
+      .rs-vibe-item figcaption {
+        margin-top: 1rem;
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+      }
+      .rs-vibe-num {
+        font-family: var(--rs-body);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        color: var(--rs-orange);
+      }
+
+      /* ========================= VIDEO FEATURE =================== */
+      .rs-feature {
+        padding: clamp(5rem, 12vw, 9rem) clamp(1.5rem, 6vw, 6rem);
+        max-width: 80rem;
+        margin: 0 auto;
+      }
+      .rs-feature-head,
+      .rs-events-head {
+        margin-bottom: clamp(2rem, 5vw, 3.5rem);
+      }
+      .rs-video {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 1.4rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        will-change: transform;
+      }
+      .rs-video-poster {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.4rem;
+        background:
+          radial-gradient(
+            120% 120% at 50% 0%,
+            rgba(18, 214, 198, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            120% 120% at 100% 100%,
+            rgba(255, 145, 77, 0.2),
+            transparent 55%
+          ),
+          #0b0b10;
+      }
+      .rs-play {
+        width: clamp(4.5rem, 9vw, 6.5rem);
+        height: clamp(4.5rem, 9vw, 6.5rem);
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: var(--rs-grad);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 60px rgba(126, 217, 87, 0.4);
+        transition: transform 0.3s ease;
+      }
+      .rs-play:hover {
+        transform: scale(1.08);
+      }
+      .rs-play-tri {
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0.9rem 0 0.9rem 1.5rem;
+        border-color: transparent transparent transparent #050506;
+        margin-left: 0.35rem;
+      }
+      .rs-video-soon {
+        font-size: 0.78rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+      }
+
+      /* ========================== GALLERY ======================== */
+      .rs-gallery {
+        padding: clamp(4rem, 10vw, 8rem) 0;
+        overflow: hidden; /* clip the parallax drift */
+      }
+      .rs-gallery-head {
+        padding: 0 clamp(1.5rem, 6vw, 6rem);
+        margin-bottom: clamp(2rem, 5vw, 3.5rem);
+      }
+      .rs-masonry {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(0.6rem, 1.4vw, 1.1rem);
+        padding: 0 clamp(0.6rem, 1.4vw, 1.1rem);
+      }
+      .rs-mcol {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.6rem, 1.4vw, 1.1rem);
+        will-change: transform;
+      }
+      .rs-mcell {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .rs-mcell img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: saturate(1.05) contrast(1.03) brightness(0.88);
+        transition: filter 0.5s ease, transform 0.6s ease;
+      }
+      .rs-mcell:hover img {
+        filter: saturate(1.18) contrast(1.05) brightness(1);
+        transform: scale(1.05);
+      }
+      /* mobile: display:contents lets images reflow into a true 2-col
+         masonry, and (generating no box) it also nulls the parallax transform */
+      @media (max-width: 760px) {
+        .rs-masonry {
+          display: block;
+          column-count: 2;
+          column-gap: 0.6rem;
+        }
+        .rs-mcol {
+          display: contents;
+        }
+        .rs-mcell {
+          break-inside: avoid;
+          margin-bottom: 0.6rem;
+        }
+      }
+
+      /* ========================== MARQUEE ======================== */
+      .rs-marquee {
+        overflow: hidden;
+        padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .rs-marquee-row {
+        display: flex;
+        gap: 1.5rem;
+        width: max-content;
+        white-space: nowrap;
+        will-change: transform;
+      }
+      .rs-marquee-row span {
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        font-size: clamp(2.2rem, 7vw, 5rem);
+        letter-spacing: 0.02em;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+      }
+      .rs-marquee-row span:nth-child(3n + 1) {
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 0;
+      }
+
+      /* =========================== EVENTS ======================== */
+      .rs-events {
+        padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 6vw, 6rem);
+        max-width: 72rem;
+        margin: 0 auto;
+      }
+      .rs-events-list {
+        list-style: none;
+        display: grid;
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.2rem;
+        overflow: hidden;
+      }
+      .rs-event {
+        display: grid;
+        grid-template-columns: 12rem 1fr;
+        gap: 1.5rem;
+        padding: clamp(1.6rem, 3.5vw, 2.4rem);
+        background: rgba(11, 11, 16, 0.9);
+        transition: background 0.35s ease;
+      }
+      .rs-event:hover {
+        background: rgba(18, 18, 26, 0.95);
+      }
+      .rs-event-when {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .rs-event-date {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+      }
+      .rs-event-time {
+        font-family: var(--rs-display);
+        font-size: 1.7rem;
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .rs-event-body h3 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      .rs-event-body p {
+        color: var(--rs-muted);
+        max-width: 52ch;
+      }
+
+      /* ============================ JOIN ========================= */
+      .rs-join {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(4rem, 10vw, 8rem) 1.5rem clamp(6rem, 12vw, 9rem);
+      }
+      .rs-join-card {
+        position: relative;
+        max-width: 40rem;
+        width: 100%;
+        text-align: center;
+        padding: clamp(2.6rem, 6vw, 4.5rem);
+        border-radius: 1.6rem;
+        background: rgba(11, 11, 16, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+      }
+      .rs-join-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: var(--rs-grad);
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .rs-join-card .rs-eyebrow {
+        margin-inline: auto;
+      }
+      .rs-join-time {
+        font-family: var(--rs-display);
+        font-size: clamp(3.5rem, 12vw, 6.5rem);
+        line-height: 1;
+        margin: 0.6rem 0 1.2rem;
+        background: var(--rs-grad);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 40px rgba(255, 145, 77, 0.25));
+      }
+      .rs-join-addr {
+        font-style: normal;
+        color: var(--rs-muted);
+        line-height: 1.7;
+        margin-bottom: 1.4rem;
+      }
+      .rs-join-copy {
+        max-width: 36ch;
+        margin: 0 auto 2rem;
+      }
+      .rs-join-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+      }
+      .rs-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4em;
+        height: 3.3rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        padding: 0 1.9rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: border-color 0.3s ease, color 0.3s ease;
+        color: var(--rs-ink);
+      }
+      .rs-ghost:hover {
+        border-color: var(--rs-cyan);
+        color: var(--rs-cyan);
+      }
+
+      /* =========================== FOOTER ======================== */
+      .rs-footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .rs-foot-mark {
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        font-size: 2rem;
+        letter-spacing: 0.06em;
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 0.6rem;
+      }
+      .rs-foot-line {
+        color: var(--rs-muted);
+        font-size: 0.9rem;
+        margin-bottom: 1.4rem;
+      }
+      .rs-out--foot {
+        color: var(--rs-ink);
+      }
+
+      /* =========================== RESPONSIVE ==================== */
+      @media (max-width: 680px) {
+        .rs-event {
+          grid-template-columns: 1fr;
+          gap: 0.7rem;
+        }
+        .rs-hook {
+          gap: 0.6rem;
+        }
+      }
+    </style>
+  </body>
+</html>

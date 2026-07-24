@@ -1,0 +1,102 @@
+---
+// Standalone 404 for the youth site — matches the dark-neon brand.
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lost the barkada — Resound</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#050506" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="nf">
+      <p class="nf-eyebrow">Error 404</p>
+      <h1 class="nf-title">Lost the<br />barkada.</h1>
+      <p class="nf-copy">
+        This page wandered off — but you never have to. Head back and we'll
+        see you Sunday.
+      </p>
+      <a class="nf-cta" href="/">Back to Resound</a>
+    </main>
+
+    <style is:global>
+      :root {
+        --rs-bg: #050506;
+        --rs-ink: #f4f3f8;
+        --rs-muted: #8f8ea0;
+        --rs-grad: linear-gradient(100deg, #12d6c6 0%, #7ed957 34%, #ffde59 66%, #ff914d 100%);
+        --rs-display: "Anton", "Arial Narrow", sans-serif;
+        --rs-body: "Space Grotesk", system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background:
+          radial-gradient(60vw 60vw at 15% 10%, rgba(18, 214, 198, 0.22), transparent 60%),
+          radial-gradient(60vw 60vw at 85% 90%, rgba(255, 145, 77, 0.22), transparent 60%),
+          var(--rs-bg);
+        color: var(--rs-ink);
+        font-family: var(--rs-body);
+        min-height: 100svh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .nf {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .nf-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+        margin-bottom: 1.2rem;
+      }
+      .nf-title {
+        font-family: var(--rs-display);
+        text-transform: uppercase;
+        font-size: clamp(3rem, 12vw, 7rem);
+        line-height: 0.92;
+        background: var(--rs-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1.4rem;
+      }
+      .nf-copy {
+        max-width: 40ch;
+        color: var(--rs-muted);
+        margin-bottom: 2.2rem;
+      }
+      .nf-cta {
+        display: inline-flex;
+        align-items: center;
+        height: 3.3rem;
+        padding: 0 2.2rem;
+        border-radius: 999px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        text-decoration: none;
+        color: #050506;
+        background: var(--rs-grad);
+        background-size: 200% 100%;
+        transition: background-position 0.6s ease;
+      }
+      .nf-cta:hover { background-position: 100% 0; }
+    </style>
+  </body>
+</html>

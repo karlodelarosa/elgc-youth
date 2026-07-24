@@ -1,0 +1,24 @@
+{
+  "name": "elgc-youth",
+  "version": "1.0.0",
+  "description": "Resound — the youth fellowship of Emmanuel's Living Gospel Church (ELGC), Caloocan. A standalone dark-neon site.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^5.12.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.25"
+  },
+  "devDependencies": {
+    "wrangler": "^4.113.0"
+  }
+}

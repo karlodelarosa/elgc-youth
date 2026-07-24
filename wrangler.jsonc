@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Dedicated Worker for the youth site. The route binds it to the
+  // youth.elgchurch.com subdomain (same Cloudflare zone as the main site).
+  "name": "elgc-youth",
+  "compatibility_date": "2026-07-24",
+  "routes": [
+    {
+      "pattern": "youth.elgchurch.com/*",
+      "zone_name": "elgchurch.com",
+    },
+  ],
+  // Astro builds a fully static site — assets-only Worker, no server code.
+  "assets": {
+    "directory": "./dist",
+    // Serves our custom 404 page (dist/404.html) with a proper 404 status
+    "not_found_handling": "404-page",
+  },
+}
