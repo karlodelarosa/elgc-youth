@@ -12,7 +12,7 @@
 const canonical = "https://youth.elgchurch.com/";
 const description =
   "Resound is the youth fellowship of Emmanuel's Living Gospel Church (ELGC) in Caloocan — for ages 13–20, every Sunday at 3:00 PM. Worship loud. Grow real. Belong.";
-const ogImageURL = new URL("/RESOUND_OG.png", Astro.site);
+const ogImageURL = new URL("/RESOUND_OG.jpg", Astro.site);
 
 // Placeholder gallery — swap for real photos dropped in public/resound/.
 const vibe = [
@@ -429,7 +429,7 @@ let gSeed = 0;
       </p>
       <p class="rs-out rs-out--foot">
         <span>Site by</span>
-        <a style="text-decoration: underline;" href="https://elgchurch.com" data-cursor>
+        <a style="text-decoration: underline;" href="https://karlodr.com" data-cursor>
           KARLO DELA ROSA
         </a>
       </p>
@@ -624,16 +624,29 @@ let gSeed = 0;
         gsap.utils.toArray("[data-reveal]").forEach((el) => {
           gsap.fromTo(
             el,
-            { opacity: 0, y: 48 },
+            { opacity: 0, y: 40 },
             {
               opacity: 1,
               y: 0,
-              duration: 1,
+              duration: 0.9,
               ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+              scrollTrigger: { trigger: el, start: "top 92%", once: true },
             }
           );
         });
+
+        // Lazy-loaded images change the page height as they come in, which
+        // leaves ScrollTrigger's cached start positions stale (reveals then
+        // fire late). Recompute positions once each image settles.
+        let refreshTimer;
+        const refreshST = () => {
+          clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
+        };
+        document.querySelectorAll("img").forEach((img) => {
+          if (!img.complete) img.addEventListener("load", refreshST, { once: true });
+        });
+        window.addEventListener("load", refreshST);
 
         // ---- Custom cursor glow + magnetic buttons (fine pointers) ----
         if (finePointer) {
@@ -1195,7 +1208,10 @@ let gSeed = 0;
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
       }
       .rs-vibe-media img {
-        width: 118%;
+        /* wider than the card and centered, so the parallax drift never
+           exposes a gap between the image and the card border */
+        width: 130%;
+        margin-left: -15%;
         height: 100%;
         object-fit: cover;
         display: block;
@@ -1217,6 +1233,18 @@ let gSeed = 0;
         font-size: 0.8rem;
         letter-spacing: 0.1em;
         color: var(--rs-orange);
+      }
+      /* larger, more immersive vibe cards on phones */
+      @media (max-width: 760px) {
+        .rs-vibe-item {
+          width: min(82vw, 24rem);
+        }
+        .rs-vibe-intro {
+          width: min(86vw, 26rem);
+        }
+        .rs-vibe-item figcaption {
+          font-size: 1.5rem;
+        }
       }
 
       /* ========================= VIDEO FEATURE =================== */
