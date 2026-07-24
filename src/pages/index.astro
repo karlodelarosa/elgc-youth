@@ -12,6 +12,7 @@
 const canonical = "https://youth.elgchurch.com/";
 const description =
   "Resound is the youth fellowship of Emmanuel's Living Gospel Church (ELGC) in Caloocan — for ages 13–20, every Sunday at 3:00 PM. Worship loud. Grow real. Belong.";
+const ogImageURL = new URL("/RESOUND.png", Astro.site);
 
 // Placeholder gallery — swap for real photos dropped in public/resound/.
 const vibe = [
@@ -162,8 +163,9 @@ let gSeed = 0;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <!-- TODO: replace with a purpose-made 1200×630 share card. -->
-    <meta property="og:image" content="https://youth.elgchurch.com/gallery/1.jpg" />
+    <meta property="og:image" content={ogImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
